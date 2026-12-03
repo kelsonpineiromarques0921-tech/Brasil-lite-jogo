@@ -91,6 +91,7 @@ body.touch #keys { display: none; }
 .btn .lbl { position: absolute; bottom: -14px; font: 800 9px var(--font-body); color: rgba(255,255,255,.85); text-shadow: 0 1px 2px rgba(0,0,0,.7); white-space: nowrap; }
 .btn.pressed, .btn.on { transform: scale(.93); border-color: var(--blue); background: rgba(35,166,255,.28); box-shadow: 0 0 0 2px rgba(35,166,255,.45), 0 0 16px rgba(35,166,255,.35); }
 #btn-act { position: relative; width: 56px; height: 56px; grid-column: 1; grid-row: 1; border-color: rgba(35,166,255,.6); }
+#btn-run.on { background: rgba(53,208,127,.32); border-color: #35d07f; box-shadow: 0 0 0 2px rgba(53,208,127,.5), 0 0 16px rgba(53,208,127,.4); transform: none; }
 #btn-run { position: relative; width: 66px; height: 66px; grid-column: 1; grid-row: 2; }
 #btn-jump { position: relative; width: 66px; height: 66px; grid-column: 2; grid-row: 2; }
 /* pedais (só dirigindo): repouso = fundo escuro translúcido + ícone branco; pressionado = fundo branco + ícone preto */
@@ -260,7 +261,7 @@ body.portrait #rotate { display: grid; }
 @media (prefers-reduced-motion: reduce) { .hud, #joy, .btn, #rotate .ico { transition: none; animation: none; } }
 @media (max-height: 430px) { #start h1 { font-size: 44px; } #start p { font-size: 13px; } }
 </style>
-  <script type="module" crossorigin src="./app/index-C4I0ELcK.js"></script>
+  <script type="module" crossorigin src="./app/index-Ci7_xEvd.js"></script>
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -302,7 +303,7 @@ body.portrait #rotate { display: grid; }
 </div>
 <div class="hud buttons">
   <button class="btn" id="btn-act" type="button" hidden aria-label="Interagir"><span id="act-ico"></span><span class="lbl" id="act-lbl">ENTRAR</span></button>
-  <button class="btn" id="btn-run" type="button" aria-label="Correr (segure)"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="14.5" cy="4" r="2.2"/><path d="M10.2 8.4l3.6-1.2c.8-.3 1.7.1 2.1.8l1.4 2.6 2.6.9-.6 1.8-3.2-1-1-1.8-1.3 3.3 2.6 2.4-.6 5.1-1.9-.2.5-4.1-2.8-2.4-1.3 3.1-4.6.9-.4-1.9 3.6-.7 2.4-5.7-1.4.5-1.3 2.6-1.7-.9z"/></svg><span class="lbl">CORRER</span></button>
+  <button class="btn" id="btn-run" type="button" aria-label="Correr automático (toque liga/desliga)"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="14.5" cy="4" r="2.2"/><path d="M10.2 8.4l3.6-1.2c.8-.3 1.7.1 2.1.8l1.4 2.6 2.6.9-.6 1.8-3.2-1-1-1.8-1.3 3.3 2.6 2.4-.6 5.1-1.9-.2.5-4.1-2.8-2.4-1.3 3.1-4.6.9-.4-1.9 3.6-.7 2.4-5.7-1.4.5-1.3 2.6-1.7-.9z"/></svg><span class="lbl">CORRER</span></button>
   <button class="btn" id="btn-jump" type="button" aria-label="Pular"><svg id="jump-ico" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="3.8" r="2.2"/><path d="M5 6.5l1.4-1.2 3.8 2.8h3.6l3.8-2.8L19 6.5l-4.3 3.6-.5 4.2 2.6 5.2-1.8.9-2.6-4.9h-.8l-2.6 4.9-1.8-.9 2.6-5.2-.5-4.2z"/></svg><span class="lbl" id="jump-lbl">PULAR</span></button>
   <button class="pedal" id="btn-brake" type="button" aria-label="Freio"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M8.6 14.5h30.8c1.5 0 2.6 1.4 2.3 2.9l-2.1 9.6c-.2 1-1.1 1.7-2.2 1.7H28v6.6c0 .9-.7 1.6-1.6 1.6h-4.8c-.9 0-1.6-.7-1.6-1.6v-6.6H10.6c-1 0-1.9-.7-2.2-1.7l-2.1-9.6c-.3-1.5.8-2.9 2.3-2.9z"/><g fill="var(--rib)"><rect x="11.5" y="17.6" width="25" height="1.9" rx=".95"/><rect x="11.8" y="21.1" width="24.4" height="1.9" rx=".95"/><rect x="12.2" y="24.6" width="23.6" height="1.9" rx=".95"/></g></svg></button>
   <button class="pedal" id="btn-gas" type="button" aria-label="Acelerador"><svg viewBox="0 0 48 64" aria-hidden="true"><path fill="currentColor" d="M15.6 9h16.8c1.8 0 3.3 1.3 3.6 3.1l2.6 22.4c.2 1.7-1.1 3.2-2.8 3.2H12.2c-1.7 0-3-1.5-2.8-3.2L12 12.1C12.3 10.3 13.8 9 15.6 9z"/><rect fill="currentColor" x="17" y="37.7" width="3.2" height="7"/><rect fill="currentColor" x="27.8" y="37.7" width="3.2" height="7"/><rect fill="currentColor" x="10.5" y="44.7" width="27" height="6.3" rx="1.6"/><g fill="var(--rib)"><rect x="15.2" y="14.4" width="17.6" height="3.4" rx="1.7"/><rect x="14.6" y="21.4" width="18.8" height="3.4" rx="1.7"/><rect x="14" y="28.4" width="20" height="3.4" rx="1.7"/></g></svg></button>
